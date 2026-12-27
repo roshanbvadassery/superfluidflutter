@@ -9,6 +9,8 @@ renderer for Android, iOS, web, macOS, Windows and Linux.
   <img src="doc/lagoon.webp" width="32%" alt="The same list over a photo of a beach">
 </p>
 
+**[Play with the live demo](https://roshanbvadassery.github.io/superfluidflutter/)**
+
 ## Start
 
 ```sh

@@ -1,12 +1,12 @@
 {
-    "name": "drops",
-    "short_name": "drops",
+    "name": "Drops",
+    "short_name": "Drops",
     "start_url": ".",
     "display": "standalone",
-    "background_color": "#0175C2",
-    "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
-    "orientation": "portrait-primary",
+    "background_color": "#08080b",
+    "theme_color": "#08080b",
+    "description": "A focus timer made of liquid glass.",
+    "orientation": "any",
     "prefer_related_applications": false,
     "icons": [
         {

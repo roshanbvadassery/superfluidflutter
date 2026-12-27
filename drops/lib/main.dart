@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:superfluidflutter/superfluidflutter.dart';
@@ -100,7 +101,9 @@ class _TimerPageState extends State<TimerPage> {
             builder: (context, constraints) {
               final layout = FaceLayout(
                 constraints.biggest,
-                MediaQuery.paddingOf(context),
+                // The web page has a link above the digits.
+                MediaQuery.paddingOf(context) +
+                    const EdgeInsets.only(top: kIsWeb ? 36 : 0),
               );
               _field.area = layout.area;
               return CustomPaint(
