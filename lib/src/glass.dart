@@ -102,7 +102,7 @@ class _LiquidGlassState extends State<LiquidGlass>
   Widget build(BuildContext context) {
     final style = LiquidTheme.of(context);
     final surface = ValueListenableBuilder(
-      valueListenable: LiquidDroid.ready,
+      valueListenable: SuperfluidFlutter.ready,
       builder: (context, ready, child) => _GlassSurface(
         source: style.reducedTransparency || !ready
             ? null
@@ -511,7 +511,7 @@ class LiquidMagnifier extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => ValueListenableBuilder(
-    valueListenable: LiquidDroid.ready,
+    valueListenable: SuperfluidFlutter.ready,
     builder: (context, ready, _) => SizedBox.fromSize(
       size: size,
       child: _Loupe(
@@ -639,7 +639,7 @@ class LiquidDrops extends StatelessWidget {
     final style = LiquidTheme.of(context);
     return IgnorePointer(
       child: ValueListenableBuilder(
-        valueListenable: LiquidDroid.ready,
+        valueListenable: SuperfluidFlutter.ready,
         builder: (context, ready, _) => _Drops(
           source: ready && !style.reducedTransparency
               ? BackdropScope.of(context)

@@ -1,6 +1,6 @@
+import 'package:flutter/widgets.dart';
 import 'package:material_ui/material_ui.dart'
     show Icons, MaterialLocalizations, TimeOfDay;
-import 'package:flutter/widgets.dart';
 
 import 'buttons.dart';
 import 'theme.dart';

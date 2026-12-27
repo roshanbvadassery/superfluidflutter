@@ -1,4 +1,4 @@
-# liquid_droid
+# superfluidflutter
 
 Liquid Glass widgets for Flutter. Real refraction, springy controls, and one
 renderer for Android, iOS, web, macOS, Windows and Linux.
@@ -9,26 +9,22 @@ renderer for Android, iOS, web, macOS, Windows and Linux.
   <img src="doc/lagoon.webp" width="32%" alt="The same list over a photo of a beach">
 </p>
 
-This is a Flutter port of [LiquidDroid](https://github.com/NiladriHazra/LiquidDroid)
-by its contributors. The shader and spring physics are translated from the
-original Rust and WGSL.
-
 ## Start
 
 ```sh
-flutter pub add liquid_droid material_ui
+flutter pub add superfluidflutter material_ui
 ```
 
 Put a `LiquidGlassHost` on the page. Glass in `child` bends whatever
 `backdrop` draws, including lists that scroll and images that move.
 
 ```dart
-import 'package:liquid_droid/liquid_droid.dart';
+import 'package:superfluidflutter/superfluidflutter.dart';
 import 'package:material_ui/material_ui.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  await LiquidDroid.ensureInitialized(); // Optional: glass on the first frame.
+  await SuperfluidFlutter.ensureInitialized(); // Optional: glass on the first frame.
   runApp(const MaterialApp(home: Player()));
 }
 
@@ -111,18 +107,15 @@ everything below it.
   `package:flutter/material.dart`, set `LiquidThemeData.brightness` yourself
   and add `material_ui`'s localizations.
 
-## What is not ported
+## Not included yet
 
-LiquidDroid has more than this package: the color picker and eyedropper, the
-volume and adaptive sliders, message reactions, cascading menus, swipe
-actions, adaptive navigation, automatic quality scaling, HDR highlights and
-the Rune native renderer.
-
-LiquidDroid's published frame rates do not apply here.
+A color picker, volume and adaptive sliders, message reactions, cascading
+menus, swipe actions, adaptive navigation, automatic quality scaling and HDR
+highlights.
 
 ## Examples
 
-`example` is a todo list. [`drops`](https://github.com/roshanbvadassery/liquidflutter/tree/main/drops)
+`example` is a todo list. [`drops`](https://github.com/roshanbvadassery/superfluidflutter/tree/main/drops)
 is a focus timer whose glass you can grab, throw, split and merge.
 
 ```sh
@@ -132,4 +125,4 @@ flutter run
 
 ## License
 
-Apache 2.0. See [LICENSE](LICENSE) and [NOTICE](NOTICE).
+Apache 2.0. See [LICENSE](LICENSE), and [NOTICE](NOTICE) for credits.

@@ -1,6 +1,6 @@
 ## 0.1.0
 
-First release, ported from [LiquidDroid](https://github.com/NiladriHazra/LiquidDroid).
+First release.
 
 - Glass that refracts and blurs any Flutter content, updated in the same frame.
 - `clearLarge` glass, a thick lens that curls the scene around its rim.

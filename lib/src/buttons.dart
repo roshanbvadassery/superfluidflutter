@@ -1,5 +1,5 @@
-import 'package:material_ui/material_ui.dart' show Tooltip;
 import 'package:flutter/widgets.dart';
+import 'package:material_ui/material_ui.dart' show Tooltip;
 
 import 'flex.dart';
 import 'glass.dart';

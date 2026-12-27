@@ -1,6 +1,6 @@
 # Liquid Todo
 
-A todo list made with `liquid_droid`. Tasks and settings are saved on the
+A todo list made with `superfluidflutter`. Tasks and settings are saved on the
 device.
 
 ```sh

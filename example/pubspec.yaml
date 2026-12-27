@@ -1,5 +1,5 @@
 name: liquid_todo
-description: "A todo list made with liquid_droid."
+description: "A todo list made with superfluidflutter."
 publish_to: none
 version: 1.0.0+1
 
@@ -9,7 +9,7 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
-  liquid_droid:
+  superfluidflutter:
     path: ../
   material_ui: ^1.1.0
   shared_preferences: ^2.3.0

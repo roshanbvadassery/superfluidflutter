@@ -1,8 +1,8 @@
 import 'dart:async';
 
-import 'package:liquid_droid/liquid_droid.dart';
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:superfluidflutter/superfluidflutter.dart';
 
 import 'settings_sheet.dart';
 import 'store.dart';

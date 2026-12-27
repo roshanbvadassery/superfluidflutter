@@ -3,7 +3,7 @@ import 'dart:ui';
 import 'package:drops/main.dart';
 import 'package:drops/session.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:liquid_droid/liquid_droid.dart';
+import 'package:superfluidflutter/superfluidflutter.dart';
 
 void main() {
   var now = DateTime(2027);
@@ -59,7 +59,7 @@ void main() {
   });
 
   testWidgets('starts, finishes and can start again', (tester) async {
-    await LiquidDroid.ensureInitialized();
+    await SuperfluidFlutter.ensureInitialized();
     tester.view
       ..physicalSize = const Size(402, 874)
       ..devicePixelRatio = 1;

@@ -1,5 +1,5 @@
-import 'package:liquid_droid/liquid_droid.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:superfluidflutter/superfluidflutter.dart';
 
 import 'home_page.dart';
 import 'store.dart';
@@ -10,7 +10,7 @@ Future<void> main() async {
   final store = TodoStore();
   // Load these first, so the first frame already has glass and tasks.
   await Future.wait([
-    LiquidDroid.ensureInitialized(),
+    SuperfluidFlutter.ensureInitialized(),
     store.load(),
     Wallpaper.load(),
   ]);

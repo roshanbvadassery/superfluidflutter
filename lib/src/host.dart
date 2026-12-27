@@ -48,7 +48,7 @@ class _LiquidGlassHostState extends State<LiquidGlassHost> {
   @override
   void initState() {
     super.initState();
-    LiquidDroid.ensureInitialized();
+    SuperfluidFlutter.ensureInitialized();
   }
 
   @override

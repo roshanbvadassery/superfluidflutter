@@ -1,4 +1,4 @@
-// LiquidDroid control lens, ported from `transmission` in lens.wgsl.
+// Control lens, ported from `transmission` in lens.wgsl.
 // Copyright LiquidDroid contributors. Apache License 2.0.
 // The thumb of a switch, slider, segment or dock refracts the rail below it.
 #version 460 core

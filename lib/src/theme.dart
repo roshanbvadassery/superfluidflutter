@@ -1,6 +1,6 @@
-import 'package:material_ui/material_ui.dart' show Theme;
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
+import 'package:material_ui/material_ui.dart' show Theme;
 
 /// How a pane treats the scene behind it.
 enum LiquidMaterial {

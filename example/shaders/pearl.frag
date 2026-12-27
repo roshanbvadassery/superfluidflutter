@@ -1,4 +1,4 @@
-// Pearl, translated from LiquidDroid's library/glass/src/gallery/pearl.wgsl.
+// Pearl, translated from library/glass/src/gallery/pearl.wgsl.
 // Copyright LiquidDroid contributors. Apache License 2.0.
 // Changes: rewritten for Flutter, with a fixed line width instead of derivatives.
 #version 460 core
@@ -87,7 +87,7 @@ void main() {
   front = mix(front,pearl,0.74*sheen((arc+0.009)*768.));
   rgb = hem(rgb,front,arc,pearl,0.42);
 
-  // Not in LiquidDroid: soft colored light that rises out of the folds at
+  // Added here: soft colored light that rises out of the folds at
   // night, brightest along their crests.
   if (uNight > 0.5) {
     vec2 p = vec2((uv.x - 0.5) * uSize.x / uSize.y, uv.y);

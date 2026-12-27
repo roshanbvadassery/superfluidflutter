@@ -2,7 +2,7 @@ import 'dart:math' as math;
 import 'dart:ui';
 
 import 'package:flutter/foundation.dart';
-import 'package:liquid_droid/liquid_droid.dart';
+import 'package:superfluidflutter/superfluidflutter.dart';
 
 /// Three colors that fill the digits from top to bottom.
 enum Mood {

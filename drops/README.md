@@ -1,6 +1,6 @@
 # Drops
 
-A focus timer made of liquid glass, built with `liquid_droid`.
+A focus timer made of liquid glass, built with `superfluidflutter`.
 
 - The digits are full of liquid that drains as time passes.
 - Each small drop is a fifth of the session. They fly out when you press play

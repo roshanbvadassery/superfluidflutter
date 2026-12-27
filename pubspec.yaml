@@ -1,8 +1,8 @@
-name: liquid_droid
-description: "Liquid Glass widgets with real-time refraction for every Flutter platform. Buttons, switches, sliders, docks, sheets and pickers. A port of LiquidDroid."
+name: superfluidflutter
+description: "Liquid Glass widgets with real-time refraction for every Flutter platform. Buttons, switches, sliders, docks, sheets and pickers."
 version: 0.1.0
-repository: https://github.com/roshanbvadassery/liquidflutter
-issue_tracker: https://github.com/roshanbvadassery/liquidflutter/issues
+repository: https://github.com/roshanbvadassery/superfluidflutter
+issue_tracker: https://github.com/roshanbvadassery/superfluidflutter/issues
 topics:
   - liquid-glass
   - glassmorphism

@@ -1,7 +1,7 @@
 import 'dart:math' as math;
 
-import 'package:material_ui/material_ui.dart' show Icons;
 import 'package:flutter/widgets.dart';
+import 'package:material_ui/material_ui.dart' show Icons;
 
 import 'buttons.dart';
 import 'flex.dart';
@@ -103,7 +103,7 @@ class _LiquidDockState extends State<LiquidDock>
   @override
   void initState() {
     super.initState();
-    LiquidDroid.ensureInitialized();
+    SuperfluidFlutter.ensureInitialized();
   }
 
   @override

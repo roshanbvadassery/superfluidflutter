@@ -3,7 +3,7 @@ import 'dart:ui' as ui;
 import 'package:flutter/foundation.dart';
 
 /// Package-wide setup.
-abstract final class LiquidDroid {
+abstract final class SuperfluidFlutter {
   static final ValueNotifier<bool> _ready = ValueNotifier(false);
   static Future<void>? _loading;
 
@@ -29,7 +29,7 @@ abstract final class LiquidDroid {
         FlutterErrorDetails(
           exception: error,
           stack: stack,
-          library: 'liquid_droid',
+          library: 'superfluidflutter',
           context: ErrorDescription('while compiling the glass shaders'),
         ),
       );
@@ -39,7 +39,7 @@ abstract final class LiquidDroid {
   static Future<ui.FragmentProgram> _program(String name) async {
     try {
       return await ui.FragmentProgram.fromAsset(
-        'packages/liquid_droid/shaders/$name.frag',
+        'packages/superfluidflutter/shaders/$name.frag',
       );
     } catch (_) {
       // The key has no package prefix inside this package's own tests.

@@ -1,4 +1,4 @@
-/// Liquid Glass widgets for Flutter, ported from LiquidDroid.
+/// Liquid Glass widgets for Flutter.
 ///
 /// Put a [LiquidGlassHost] behind your controls, then place any `Liquid…`
 /// widget in its child. Every pane refracts what the host's backdrop draws.
@@ -14,6 +14,6 @@ export 'src/host.dart' show LiquidGlassHost, LiquidWallpaperHost;
 export 'src/inputs.dart';
 export 'src/overlays.dart';
 export 'src/pickers.dart';
-export 'src/shaders.dart' show LiquidDroid;
+export 'src/shaders.dart' show SuperfluidFlutter;
 export 'src/spring.dart' show LiquidSpring;
 export 'src/theme.dart';

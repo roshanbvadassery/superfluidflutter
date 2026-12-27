@@ -1,4 +1,4 @@
-// LiquidDroid surface material, ported from library/glass/src/lens.wgsl.
+// Surface material, ported from library/glass/src/lens.wgsl.
 // Copyright LiquidDroid contributors. Apache License 2.0.
 // Changes: rewritten for Flutter's runtime effects, analytic continuous
 // corners, sRGB-encoded input, and separate sharp and diffused sources.
@@ -179,7 +179,7 @@ void main() {
       float shoulder = mix(0.015, 0.050 * uDark, abs(normal.y));
       c += vec3(mix(0.030 - 0.032 * y, -0.009, uDark) - shoulder * t2) - chroma * (0.032 * (1.0 - uDark));
     }
-    // Not in LiquidDroid: an optional fill for text over busy scenes.
+    // Added here: an optional fill for text over busy scenes.
     c = mix(c, milk, uVeil);
     lift = mix(mix(0.52, 0.46, uDark), 0.125, clear);
     milk = mix(milk, vec3(1.0), clear);

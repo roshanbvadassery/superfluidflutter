@@ -1,4 +1,4 @@
-// LiquidDroid magnifier, ported from the loupe branch of lens.wgsl.
+// Magnifier, ported from the loupe branch of lens.wgsl.
 // Copyright LiquidDroid contributors. Apache License 2.0.
 #version 460 core
 precision highp float;

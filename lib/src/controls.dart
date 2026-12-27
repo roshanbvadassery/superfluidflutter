@@ -2,9 +2,9 @@ import 'dart:async';
 import 'dart:math' as math;
 import 'dart:ui' as ui;
 
-import 'package:material_ui/material_ui.dart' show Icons;
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
+import 'package:material_ui/material_ui.dart' show Icons;
 
 import 'buttons.dart';
 import 'glass.dart';
@@ -27,7 +27,7 @@ mixin _LensState<T extends StatefulWidget>
   @override
   void initState() {
     super.initState();
-    LiquidDroid.ensureInitialized();
+    SuperfluidFlutter.ensureInitialized();
     motion;
   }
 

@@ -1,6 +1,6 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:liquid_droid/src/spring.dart';
+import 'package:superfluidflutter/src/spring.dart';
 
 void main() {
   test('settles on the target', () {
@@ -60,7 +60,7 @@ void main() {
     motion.dispose();
   });
 
-  test('raised sizes match LiquidDroid', () {
+  test('raised sizes match the reference', () {
     final toggle = LensProfile.toggle.extent(const Size(37, 24), 1);
     expect(toggle.width, closeTo(58, 1e-3));
     expect(toggle.height, closeTo(38.333, 1e-3));

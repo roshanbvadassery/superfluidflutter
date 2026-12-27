@@ -3,8 +3,8 @@ import 'dart:ui' as ui;
 
 import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:liquid_droid/liquid_droid.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:superfluidflutter/superfluidflutter.dart';
 
 Widget app(Widget child, {LiquidThemeData theme = const LiquidThemeData()}) =>
     MaterialApp(
@@ -39,7 +39,7 @@ Future<double Function(double x, double y)> brightness(
 void main() {
   setUpAll(() async {
     TestWidgetsFlutterBinding.ensureInitialized();
-    await LiquidDroid.ensureInitialized();
+    await SuperfluidFlutter.ensureInitialized();
   });
 
   const box = Key('box');

@@ -3,8 +3,8 @@ import 'dart:ui' as ui;
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:liquid_droid/liquid_droid.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:superfluidflutter/superfluidflutter.dart';
 
 Widget app(
   Widget child, {
@@ -52,10 +52,10 @@ Future<Color Function(int x, int y)> pixels(WidgetTester tester) async {
 void main() {
   setUpAll(() async {
     TestWidgetsFlutterBinding.ensureInitialized();
-    await LiquidDroid.ensureInitialized();
+    await SuperfluidFlutter.ensureInitialized();
   });
 
-  test('shaders compile', () => expect(LiquidDroid.ready.value, isTrue));
+  test('shaders compile', () => expect(SuperfluidFlutter.ready.value, isTrue));
 
   group('glass', () {
     testWidgets('shows the backdrop through it', (tester) async {

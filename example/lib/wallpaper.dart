@@ -5,7 +5,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 
 /// Scenes with fine lines and texture, which show the glass bending them.
-/// The photo and the pearl shader come from LiquidDroid.
+/// See the NOTICE file for where the photo and the pearl shader come from.
 enum Scene {
   lagoon('Lagoon', dark: false, darkSky: true),
   pearl('Pearl', dark: false),

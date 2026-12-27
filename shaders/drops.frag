@@ -1,5 +1,5 @@
 // Free-moving drops of thick glass that merge through surface tension.
-// New for liquid_droid. Apache License 2.0.
+// New for superfluidflutter. Apache License 2.0.
 #version 460 core
 precision highp float;
 #include <flutter/runtime_effect.glsl>

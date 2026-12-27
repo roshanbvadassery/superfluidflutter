@@ -2,7 +2,7 @@ import 'dart:math' as math;
 
 import 'package:flutter/scheduler.dart';
 import 'package:flutter/widgets.dart';
-import 'package:liquid_droid/liquid_droid.dart';
+import 'package:superfluidflutter/superfluidflutter.dart';
 
 import 'session.dart';
 

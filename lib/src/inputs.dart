@@ -1,7 +1,7 @@
-import 'package:material_ui/material_ui.dart'
-    show Icons, InputBorder, InputDecoration, Material, MaterialType, TextField;
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
+import 'package:material_ui/material_ui.dart'
+    show Icons, InputBorder, InputDecoration, Material, MaterialType, TextField;
 
 import 'glass.dart';
 import 'theme.dart';

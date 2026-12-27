@@ -1,5 +1,5 @@
 name: drops
-description: "A focus timer made of liquid glass, built with liquid_droid."
+description: "A focus timer made of liquid glass, built with superfluidflutter."
 publish_to: none
 version: 1.0.0+1
 
@@ -9,7 +9,7 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
-  liquid_droid:
+  superfluidflutter:
     path: ../
   material_ui: ^1.1.0
 
