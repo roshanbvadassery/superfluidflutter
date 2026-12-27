@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Replaced by the value of --base-href at build time. -->
+  <base href="/superfluidflutter/">
+
+  <meta charset="UTF-8">
+  <title>Drops: a focus timer made of liquid glass</title>
+  <meta name="description" content="Grab, throw, split and merge drops of liquid glass. A Flutter demo of the superfluidflutter package.">
+  <meta name="theme-color" content="#08080b">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Drops: a focus timer made of liquid glass">
+  <meta property="og:description" content="Grab, throw, split and merge drops of liquid glass. Built with Flutter and superfluidflutter.">
+  <meta property="og:url" content="https://roshanbvadassery.github.io/superfluidflutter/">
+  <meta property="og:image" content="https://roshanbvadassery.github.io/superfluidflutter/share.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="apple-mobile-web-app-title" content="Drops">
+  <link rel="apple-touch-icon" href="icons/Icon-192.png">
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="manifest" href="manifest.json">
+
+  <style>
+    html, body { margin: 0; height: 100%; background: #08080b; overscroll-behavior: none; }
+    #loading {
+      position: fixed; inset: 0; margin: auto; width: 72px; height: 72px;
+      border-radius: 50%; border: 1.5px solid #ffffff59;
+      background: radial-gradient(circle at 34% 26%, #fff9, #ff4d6a40 34%, #8f43ff26 70%);
+      animation: breathe 1.6s ease-in-out infinite alternate;
+    }
+    @keyframes breathe { to { transform: scale(1.18, 1.08); } }
+    @media (prefers-reduced-motion: reduce) { #loading { animation: none; } }
+    #source {
+      position: fixed; top: 14px; right: 16px; z-index: 10; padding: 6px 2px;
+      font: 500 13px system-ui, sans-serif; color: #b9b9c6; text-decoration: none;
+    }
+    #source:hover, #source:focus-visible { color: #fff; text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <div id="loading" role="status" aria-label="Loading"></div>
+  <a id="source" href="https://pub.dev/packages/superfluidflutter" target="_blank" rel="noopener">Made with superfluidflutter</a>
+  <script>
+    addEventListener('flutter-first-frame', () => document.getElementById('loading').remove());
+  </script>
+  <script src="flutter_bootstrap.js" async></script>
+</body>
+</html>
