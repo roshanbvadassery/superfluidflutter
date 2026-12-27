@@ -1,0 +1,39 @@
+name: liquid_droid
+description: "Liquid Glass widgets with real-time refraction for every Flutter platform. Buttons, switches, sliders, docks, sheets and pickers. A port of LiquidDroid."
+version: 0.1.0
+repository: https://github.com/roshanbvadassery/liquidflutter
+issue_tracker: https://github.com/roshanbvadassery/liquidflutter/issues
+topics:
+  - liquid-glass
+  - glassmorphism
+  - ui
+  - widgets
+  - shader
+
+screenshots:
+  - description: Glass task cards and a dock over a sunset.
+    path: doc/today.webp
+  - description: A sheet with a calendar.
+    path: doc/new-task.webp
+  - description: A slider thumb that refracts its track.
+    path: doc/night.webp
+
+environment:
+  sdk: ^3.13.0
+  flutter: ">=3.47.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  material_ui: ^1.1.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  shaders:
+    - shaders/glass.frag
+    - shaders/lens.frag
+    - shaders/loupe.frag

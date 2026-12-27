@@ -1,0 +1,15 @@
+liquid_droid
+A Flutter port of LiquidDroid, licensed under the Apache License 2.0.
+
+Based on LiquidDroid
+https://github.com/NiladriHazra/LiquidDroid (commit bea0153)
+Licensed under the Apache License 2.0.
+
+Changes from the original:
+- shaders/*.frag are translated from library/glass/src/lens.wgsl to Flutter
+  runtime effects. Corners are circular, input is sRGB, and light glass over
+  dark scenes is brighter.
+- lib/src/spring.dart is translated from library/glass/src/dynamics.rs.
+- Widgets are new Dart code that follows the sizes, colors and behavior of
+  library/glass/src and the API names of library/compose.
+- Backdrop capture is new code built on Flutter's layer tree.
