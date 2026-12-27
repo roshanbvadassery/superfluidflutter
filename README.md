@@ -16,7 +16,7 @@ original Rust and WGSL.
 ## Start
 
 ```sh
-flutter pub add liquid_droid
+flutter pub add liquid_droid material_ui
 ```
 
 Put a `LiquidGlassHost` on the page. Glass in `child` bends whatever
@@ -102,6 +102,9 @@ everything below it.
   `spacing` and they pinch apart or flow together.
 - **Touch.** Wrap your own glass in `LiquidFlex` to make it stretch toward the
   finger and wobble back.
+- **Platforms.** Tried so far in the iOS simulator and in Chrome-based
+  browsers. Android, macOS, Windows and Linux use the same code but have not
+  been tested yet. Reports are welcome.
 - **Accessibility.** Controls have semantics, keyboard support and
   right-to-left layouts. Reduced motion and high contrast are respected.
 - **Material.** This uses `material_ui`. In an app that still imports
@@ -112,7 +115,8 @@ everything below it.
 
 LiquidDroid has more than this package: the color picker and eyedropper, the
 volume and adaptive sliders, message reactions, cascading menus, swipe
-actions, adaptive navigation, automatic quality scaling, HDR highlights and the Rune native renderer.
+actions, adaptive navigation, automatic quality scaling, HDR highlights and
+the Rune native renderer.
 
 LiquidDroid's published frame rates do not apply here.
 
