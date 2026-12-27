@@ -21,6 +21,10 @@ dev_dependencies:
 
 flutter:
   uses-material-design: true
+  assets:
+    - assets/lagoon.webp
+  shaders:
+    - shaders/pearl.frag
   # Keeps the web build from downloading its text font.
   fonts:
     - family: Roboto

@@ -4,7 +4,9 @@ import 'package:material_ui/material_ui.dart' show Icons;
 import 'package:flutter/widgets.dart';
 
 import 'buttons.dart';
+import 'flex.dart';
 import 'glass.dart';
+import 'host.dart';
 import 'shaders.dart';
 import 'spring.dart';
 import 'theme.dart';
@@ -89,6 +91,10 @@ class _LiquidDockState extends State<LiquidDock>
     with SingleTickerProviderStateMixin {
   static const _height = 58.0;
   static const _inset = 6.0;
+  // Room around the bar in its picture, for a lens that sticks out.
+  static const _bleed = 12.0;
+
+  final BackdropSource _bar = BackdropSource();
 
   late final LensMotion _motion = LensMotion(this, LensProfile.tab, 0);
   double _cell = 0;
@@ -116,6 +122,7 @@ class _LiquidDockState extends State<LiquidDock>
   @override
   void dispose() {
     _motion.dispose();
+    _bar.dispose();
     super.dispose();
   }
 
@@ -180,34 +187,23 @@ class _LiquidDockState extends State<LiquidDock>
           onHorizontalDragCancel: _cancel,
           child: SizedBox(
             height: _height,
-            child: Stack(
-              clipBehavior: Clip.none,
-              children: [
-                const Positioned.fill(child: LiquidGlass(radius: _height / 2)),
-                AnimatedBuilder(
-                  animation: _motion,
-                  builder: (context, child) => _face(style, rtl),
-                ),
-                Positioned.fill(
-                  left: _inset,
-                  right: _inset,
-                  child: Row(
-                    children: [
-                      for (final (i, item) in widget.items.indexed)
-                        Expanded(
-                          child: _DockTab(
-                            item: item,
-                            selected: i == widget.selectedIndex,
-                            highlighted:
-                                i == (_preview ?? widget.selectedIndex),
-                            compact: cell < 74,
-                            onActivate: () => _commit(i),
-                          ),
-                        ),
-                    ],
-                  ),
-                ),
-              ],
+            child: AnimatedBuilder(
+              animation: _motion,
+              builder: (context, tabs) => _bars(context, style, rtl, tabs!),
+              child: Row(
+                children: [
+                  for (final (i, item) in widget.items.indexed)
+                    Expanded(
+                      child: _DockTab(
+                        item: item,
+                        selected: i == widget.selectedIndex,
+                        highlighted: i == (_preview ?? widget.selectedIndex),
+                        compact: cell < 74,
+                        onActivate: () => _commit(i),
+                      ),
+                    ),
+                ],
+              ),
             ),
           ),
         );
@@ -223,7 +219,7 @@ class _LiquidDockState extends State<LiquidDock>
             constraints: BoxConstraints(maxWidth: widget.maxWidth),
             child: Row(
               children: [
-                Expanded(child: bar),
+                Expanded(child: LiquidFlex(travel: 4, child: bar)),
                 if (widget.onSearch != null) ...[
                   const SizedBox(width: 8),
                   LiquidIconButton(
@@ -242,7 +238,7 @@ class _LiquidDockState extends State<LiquidDock>
     );
   }
 
-  Widget _face(LiquidStyle style, bool rtl) {
+  Widget _bars(BuildContext context, LiquidStyle style, bool rtl, Widget tabs) {
     final lift = _motion.lift;
     final size = LensProfile.tab.extent(Size(_cell, 50), lift);
     final w = size.width * _motion.stretch;
@@ -251,29 +247,89 @@ class _LiquidDockState extends State<LiquidDock>
     final x = _motion.position.clamp(-0.08 * _cell, end + 0.08 * _cell);
     final center = _inset + _cell / 2 + (rtl ? end - x : x);
     final rest = (1 - lift).clamp(0.0, 1.0);
-    return Positioned(
-      left: center - w / 2,
-      top: (_height - h) / 2,
+    final raised = lift > 0.01 && !style.reducedTransparency;
+    final dpr = MediaQuery.devicePixelRatioOf(context);
+    _bar.pixelRatio = dpr;
+    Widget face(double inset, Widget child) => Positioned(
+      left: inset + center - w / 2,
+      top: inset + (_height - h) / 2,
       width: w,
       height: h,
-      child: Stack(
-        fit: StackFit.expand,
-        children: [
-          if (lift > 0.01 && !style.reducedTransparency)
-            Opacity(
-              opacity: math.min(1, lift),
-              child: LiquidGlass(radius: h / 2),
+      child: child,
+    );
+    return Stack(
+      clipBehavior: Clip.none,
+      children: [
+        // The bar, its icons and the resting selection are one picture, so
+        // the raised lens bends all of them.
+        Positioned.fill(
+          left: -_bleed,
+          top: -_bleed,
+          right: -_bleed,
+          bottom: -_bleed,
+          child: BackdropCapture(
+            source: _bar,
+            enabled: raised,
+            child: Stack(
+              clipBehavior: Clip.none,
+              children: [
+                const Positioned.fill(
+                  left: _bleed,
+                  top: _bleed,
+                  right: _bleed,
+                  bottom: _bleed,
+                  child: LiquidGlass(radius: _height / 2, interactive: true),
+                ),
+                face(
+                  _bleed,
+                  DecoratedBox(
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(h / 2),
+                      color: style.ink.withValues(
+                        alpha: (style.dark ? 0.15 : 0.10) * rest,
+                      ),
+                    ),
+                  ),
+                ),
+                Positioned.fill(
+                  left: _bleed + _inset,
+                  top: _bleed,
+                  right: _bleed + _inset,
+                  bottom: _bleed,
+                  child: tabs,
+                ),
+              ],
             ),
-          DecoratedBox(
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(h / 2),
-              color: style.ink.withValues(
-                alpha: (style.dark ? 0.15 : 0.10) * (0.25 + 0.75 * rest),
+          ),
+        ),
+        if (raised)
+          face(
+            0,
+            IgnorePointer(
+              child: Stack(
+                fit: StackFit.expand,
+                clipBehavior: Clip.none,
+                children: [
+                  // Shows the page where the lens hangs over the bar's edge.
+                  Opacity(
+                    opacity: math.min(1, lift),
+                    child: LiquidGlass(
+                      radius: h / 2,
+                      material: LiquidMaterial.clear,
+                      elevation: LiquidElevation.none,
+                    ),
+                  ),
+                  LensOverlay(
+                    source: _bar,
+                    lift: lift,
+                    dark: style.dark,
+                    pixel: 1 / dpr,
+                  ),
+                ],
               ),
             ),
           ),
-        ],
-      ),
+      ],
     );
   }
 }
@@ -408,36 +464,73 @@ class _DockTabState extends State<_DockTab> {
   }
 }
 
-/// A glass capsule that groups plain icon actions.
+/// Round icon actions that share one body of glass.
+///
+/// Neighbors merge like drops of water. Animate [spacing] to pull them apart
+/// or let them flow together.
 class LiquidToolbar extends StatelessWidget {
-  /// Creates a toolbar.
-  const LiquidToolbar({super.key, required this.actions});
+  /// Creates a toolbar with one to five actions.
+  const LiquidToolbar({
+    super.key,
+    required this.actions,
+    this.spacing = 2,
+    this.size = 48,
+  }) : assert(actions.length > 0 && actions.length <= 5),
+       assert(spacing >= 0),
+       assert(size >= 48);
 
   /// The actions, in reading order.
   final List<LiquidToolbarAction> actions;
 
+  /// Distance between circles. They separate at about 14.
+  final double spacing;
+
+  /// Diameter of each circle.
+  final double size;
+
   @override
   Widget build(BuildContext context) {
     final style = LiquidTheme.of(context);
-    return LiquidGlass(
-      radius: 24,
-      interactive: true,
-      child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 4),
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            for (final action in actions)
-              LiquidPressable(
-                semanticLabel: action.label,
-                onPressed: action.onPressed,
-                child: SizedBox.square(
-                  dimension: 44,
-                  child: Icon(action.icon, size: 22, color: style.ink),
+    return LiquidFlex(
+      child: TweenAnimationBuilder(
+        tween: Tween(end: spacing),
+        duration: style.reducedMotion
+            ? Duration.zero
+            : const Duration(milliseconds: 700),
+        curve: const LiquidCurve(damping: 0.5),
+        builder: (context, gap, _) {
+          final step = size + math.max(0, gap);
+          final icons = Row(
+            children: [
+              for (final (i, action) in actions.indexed) ...[
+                if (i > 0) SizedBox(width: step - size),
+                LiquidPressable(
+                  semanticLabel: action.label,
+                  onPressed: action.onPressed,
+                  child: SizedBox.square(
+                    dimension: size,
+                    child: Icon(
+                      action.icon,
+                      size: size * 0.46,
+                      color: style.ink,
+                    ),
+                  ),
                 ),
-              ),
-          ],
-        ),
+              ],
+            ],
+          );
+          return SizedBox(
+            width: size + step * (actions.length - 1),
+            height: size,
+            child: actions.length == 1
+                ? LiquidGlass(radius: size / 2, interactive: true, child: icons)
+                : LiquidGlass.fused(
+                    circles: actions.length,
+                    interactive: true,
+                    child: icons,
+                  ),
+          );
+        },
       ),
     );
   }

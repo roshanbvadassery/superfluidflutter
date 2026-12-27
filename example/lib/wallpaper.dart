@@ -1,27 +1,58 @@
 import 'dart:math' as math;
+import 'dart:ui' as ui;
 
+import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 
-/// Painted wallpapers, so the app ships without image files.
+/// Scenes with fine lines and texture, which show the glass bending them.
+/// The photo and the pearl shader come from LiquidDroid.
 enum Scene {
+  lagoon('Lagoon', dark: false, darkSky: true),
+  pearl('Pearl', dark: false),
   dusk('Dusk', dark: false),
-  lagoon('Lagoon', dark: false),
-  night('Night', dark: true);
+  night('Night', dark: true, darkSky: true),
+  plain('Plain', dark: true, darkSky: true);
 
-  const Scene(this.label, {required this.dark});
+  const Scene(this.label, {required this.dark, this.darkSky = false});
 
   final String label;
   final bool dark;
+
+  /// Whether the clock at the top needs light text.
+  final bool darkSky;
 }
 
 class Wallpaper extends StatelessWidget {
-  const Wallpaper(this.scene, {super.key});
+  const Wallpaper(this.scene, {super.key, required this.scroll});
 
   final Scene scene;
 
+  /// The scene drifts slower than this list, so it slides under the glass.
+  final ScrollController scroll;
+
+  static ui.Image? _photo;
+  static ui.FragmentProgram? _pearl;
+
+  /// Loads the photo and the shader. Painted scenes stand in without them.
+  static Future<void> load() async {
+    try {
+      final data = await rootBundle.load('assets/lagoon.webp');
+      final codec = await ui.instantiateImageCodec(data.buffer.asUint8List());
+      _photo = (await codec.getNextFrame()).image;
+      _pearl = await ui.FragmentProgram.fromAsset('shaders/pearl.frag');
+    } catch (error) {
+      debugPrint('Using painted wallpapers: $error');
+    }
+  }
+
   @override
   Widget build(BuildContext context) => RepaintBoundary(
-    child: CustomPaint(painter: _ScenePainter(scene), size: Size.infinite),
+    child: ClipRect(
+      child: CustomPaint(
+        painter: _ScenePainter(scene, scroll),
+        size: Size.infinite,
+      ),
+    ),
   );
 }
 
@@ -48,6 +79,22 @@ const Map<Scene, _Palette> _palettes = {
       (Color(0xff0f5f80), Color(0xff0b4566)),
     ],
   ),
+  Scene.pearl: (
+    sky: [Color(0xfff4ead9), Color(0xffcbb39a), Color(0xff8a7a86)],
+    orb: Color(0xffffffff),
+    layers: [
+      (Color(0xffb79a7c), Color(0xff7d6357)),
+      (Color(0xffd9cdbf), Color(0xff94888f)),
+      (Color(0xff5c6b85), Color(0xff333c55)),
+      (Color(0xff232338), Color(0xff14131f)),
+    ],
+  ),
+  // Drawn as one flat color.
+  Scene.plain: (
+    sky: [Color(0xff0b0b0e), Color(0xff0b0b0e), Color(0xff0b0b0e)],
+    orb: Color(0xff0b0b0e),
+    layers: [],
+  ),
   Scene.night: (
     sky: [Color(0xff070b1f), Color(0xff122450), Color(0xff1d4a78)],
     orb: Color(0xffdce8ff),
@@ -61,12 +108,44 @@ const Map<Scene, _Palette> _palettes = {
 };
 
 class _ScenePainter extends CustomPainter {
-  const _ScenePainter(this.scene);
+  _ScenePainter(this.scene, this.scroll) : super(repaint: scroll);
 
   final Scene scene;
+  final ScrollController scroll;
+
+  static const _drift = 90.0;
 
   @override
   void paint(Canvas canvas, Size size) {
+    if (scene == Scene.plain) {
+      canvas.drawColor(const Color(0xff0b0b0e), BlendMode.src);
+      return;
+    }
+    final offset = scroll.hasClients ? scroll.offset : 0.0;
+    final drift = (offset * 0.22).clamp(-24.0, _drift - 24) + 24;
+    final photo = Wallpaper._photo;
+    final pearl = Wallpaper._pearl;
+    if (scene == Scene.lagoon && photo != null) {
+      final area = Size(size.width, size.height + _drift);
+      final source = Size(photo.width.toDouble(), photo.height.toDouble());
+      final fit = applyBoxFit(BoxFit.cover, source, area);
+      canvas.drawImageRect(
+        photo,
+        Alignment.center.inscribe(fit.source, Offset.zero & source),
+        Offset(0, -drift) & area,
+        Paint()..filterQuality = FilterQuality.medium,
+      );
+      return;
+    }
+    if ((scene == Scene.pearl || scene == Scene.night) && pearl != null) {
+      final shader = pearl.fragmentShader()
+        ..setFloat(0, size.width)
+        ..setFloat(1, size.height)
+        ..setFloat(2, scene.dark ? 1 : 0)
+        ..setFloat(3, drift / _drift * 1.4 - 0.7);
+      canvas.drawRect(Offset.zero & size, Paint()..shader = shader);
+      return;
+    }
     final palette = _palettes[scene]!;
     final all = Offset.zero & size;
     canvas.drawRect(
@@ -148,5 +227,6 @@ class _ScenePainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(_ScenePainter oldDelegate) => scene != oldDelegate.scene;
+  bool shouldRepaint(_ScenePainter oldDelegate) =>
+      scene != oldDelegate.scene || scroll != oldDelegate.scroll;
 }

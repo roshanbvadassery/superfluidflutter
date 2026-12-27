@@ -65,6 +65,14 @@ class _Settings extends StatelessWidget {
           selected: look.scene,
           onChanged: (s) => store.look = look.copyWith(scene: s),
         ),
+        LiquidSegments(
+          segments: const [
+            LiquidSegment(true, 'Clear cards'),
+            LiquidSegment(false, 'Frosted cards'),
+          ],
+          selected: look.clear,
+          onChanged: (c) => store.look = look.copyWith(clear: c),
+        ),
         slider(
           'Frost',
           look.frost,

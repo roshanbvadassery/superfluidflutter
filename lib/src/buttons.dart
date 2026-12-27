@@ -1,11 +1,8 @@
-import 'dart:math' as math;
-
 import 'package:material_ui/material_ui.dart' show Tooltip;
-import 'package:flutter/rendering.dart';
 import 'package:flutter/widgets.dart';
 
+import 'flex.dart';
 import 'glass.dart';
-import 'spring.dart';
 import 'theme.dart';
 
 /// Role of a [LiquidButton].
@@ -231,43 +228,8 @@ class LiquidPressable extends StatefulWidget {
   State<LiquidPressable> createState() => _LiquidPressableState();
 }
 
-class _LiquidPressableState extends State<LiquidPressable>
-    with SingleTickerProviderStateMixin {
-  final LiquidSpring _press = LiquidSpring(0);
-  late final _ticker = createTicker(_tick);
-  Duration? _last;
+class _LiquidPressableState extends State<LiquidPressable> {
   bool _focused = false;
-
-  @override
-  void dispose() {
-    _ticker.dispose();
-    super.dispose();
-  }
-
-  void _go(double target) {
-    if (LiquidTheme.of(context).reducedMotion) return;
-    _press.target = target;
-    if (!_ticker.isActive && _press.active) {
-      _last = null;
-      _ticker.start();
-    }
-  }
-
-  void _tick(Duration now) {
-    final dt = _last == null
-        ? 1 / 120
-        : (now - _last!).inMicroseconds / Duration.microsecondsPerSecond;
-    _last = now;
-    final down = _press.target == 1;
-    setState(
-      () => _press.step(
-        dt,
-        response: down ? 0.22 : 0.42,
-        damping: down ? 0.85 : 0.52,
-      ),
-    );
-    if (!_press.active) _ticker.stop();
-  }
 
   void _activate() {
     if (widget.haptics) LiquidTheme.of(context).actionFeedback();
@@ -303,18 +265,15 @@ class _LiquidPressableState extends State<LiquidPressable>
         child: GestureDetector(
           behavior: HitTestBehavior.opaque,
           excludeFromSemantics: true,
-          onTapDown: enabled ? (_) => _go(1) : null,
-          onTapUp: enabled ? (_) => _go(0) : null,
-          onTapCancel: enabled ? () => _go(0) : null,
           onTap: enabled ? _activate : null,
           onLongPress: widget.onLongPress,
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(minWidth: 48, minHeight: 48),
-            child: Center(
-              widthFactor: 1,
-              heightFactor: 1,
-              child: _PressScale(
-                amount: _press.value,
+          child: LiquidFlex(
+            enabled: enabled,
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(minWidth: 48, minHeight: 48),
+              child: Center(
+                widthFactor: 1,
+                heightFactor: 1,
                 child: FocusRing(
                   visible: _focused,
                   color: style.accent,
@@ -329,62 +288,6 @@ class _LiquidPressableState extends State<LiquidPressable>
         ),
       ),
     );
-  }
-}
-
-/// Scales by a fixed distance, so a wide button does not hit its neighbors.
-class _PressScale extends SingleChildRenderObjectWidget {
-  const _PressScale({required this.amount, required Widget super.child});
-
-  final double amount;
-
-  @override
-  RenderObject createRenderObject(BuildContext context) =>
-      _RenderPressScale(amount);
-
-  @override
-  void updateRenderObject(
-    BuildContext context,
-    _RenderPressScale renderObject,
-  ) => renderObject.amount = amount;
-}
-
-class _RenderPressScale extends RenderProxyBox {
-  _RenderPressScale(this._amount);
-
-  double _amount;
-  set amount(double value) {
-    if (value == _amount) return;
-    _amount = value;
-    markNeedsPaint();
-  }
-
-  Matrix4 get _transform {
-    final lift = (13.5 / math.max(1, size.width)).clamp(0.032, 0.108) * _amount;
-    final center = size.center(Offset.zero);
-    return Matrix4.translationValues(center.dx, center.dy, 0)
-      ..scaleByDouble(1 + lift, 1 + lift * 0.85, 1, 1)
-      ..translateByDouble(-center.dx, -center.dy, 0, 1);
-  }
-
-  @override
-  void applyPaintTransform(RenderBox child, Matrix4 transform) =>
-      transform.multiply(_transform);
-
-  @override
-  void paint(PaintingContext context, Offset offset) {
-    if (_amount == 0) {
-      layer = null;
-      super.paint(context, offset);
-    } else {
-      layer = context.pushTransform(
-        needsCompositing,
-        offset,
-        _transform,
-        super.paint,
-        oldLayer: layer as TransformLayer?,
-      );
-    }
   }
 }
 

@@ -10,20 +10,24 @@ enum LiquidMaterial {
   /// Nearly transparent glass for controls over photos and video.
   clear,
 
+  /// A thick, sharp lens. The scene curls around its rim, so use it for
+  /// cards and panes that should look like liquid.
+  clearLarge,
+
   /// Dense glass for paragraphs, forms and menus.
   panel;
 
   /// Gaussian sigma of the backdrop, in logical pixels.
   double get diffusion => switch (this) {
-    regular => 7,
+    regular => 6,
     clear => 0.6,
+    clearLarge => 0.75,
     panel => 12,
   };
 
-  /// Share of the body color mixed over the backdrop.
+  /// Share of the body color mixed over the backdrop by default.
   double get veil => switch (this) {
-    regular => 0.34,
-    clear => 0.025,
+    regular || clear || clearLarge => 0,
     panel => 0.72,
   };
 }

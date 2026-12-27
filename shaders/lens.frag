@@ -12,6 +12,7 @@ uniform float uLift;    // 0 resting, 1 raised
 uniform float uReach;   // outward sample range
 uniform float uDark;
 uniform float uSmall;   // 1 for switch and slider thumbs
+uniform float uZoom;    // magnification of the center
 uniform sampler2D uSource;
 
 out vec4 fragColor;
@@ -74,7 +75,7 @@ void main() {
   float height = 2.0 * halfSize.y * amount;
   float inner = rolloff(distance, height * mix(0.10, 0.18, uSmall)) * height * mix(0.15, 0.30, uSmall);
   float reach = uReach * rolloff(distance + inner, 36.0);
-  vec2 at = px + normal * (reach - inner);
+  vec2 at = px - local * (1.0 - 1.0 / uZoom) + normal * (reach - inner);
   vec2 uv = clamp((at - uBounds.xy) / uBounds.zw, vec2(0.0), vec2(1.0));
   vec4 bg = texture(uSource, uv);
   vec3 c = bg.rgb / max(bg.a, 0.0001);

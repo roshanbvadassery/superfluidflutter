@@ -7,9 +7,12 @@ Licensed under the Apache License 2.0.
 
 Changes from the original:
 - shaders/*.frag are translated from library/glass/src/lens.wgsl to Flutter
-  runtime effects. Corners are circular, input is sRGB, and light glass over
-  dark scenes is brighter.
+  runtime effects. Continuous corners are approximated, input is sRGB, and
+  panes accept an extra fill for text.
 - lib/src/spring.dart is translated from library/glass/src/dynamics.rs.
 - Widgets are new Dart code that follows the sizes, colors and behavior of
   library/glass/src and the API names of library/compose.
 - Backdrop capture is new code built on Flutter's layer tree.
+- example/shaders/pearl.frag is translated from
+  library/glass/src/gallery/pearl.wgsl.
+- example/assets/lagoon.webp is library/glass/assets/lagoon.jpg, recompressed.

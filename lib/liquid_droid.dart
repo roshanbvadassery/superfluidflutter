@@ -7,7 +7,9 @@ library;
 export 'src/buttons.dart' hide FocusRing;
 export 'src/controls.dart';
 export 'src/dock.dart';
-export 'src/glass.dart' show LiquidGlass, LiquidMagnifier, LiquidPane;
+export 'src/flex.dart';
+export 'src/glass.dart'
+    show LiquidDrop, LiquidDrops, LiquidGlass, LiquidMagnifier, LiquidPane;
 export 'src/host.dart' show LiquidGlassHost, LiquidWallpaperHost;
 export 'src/inputs.dart';
 export 'src/overlays.dart';

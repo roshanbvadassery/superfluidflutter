@@ -3,12 +3,17 @@ import 'package:material_ui/material_ui.dart';
 
 import 'home_page.dart';
 import 'store.dart';
+import 'wallpaper.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   final store = TodoStore();
-  // Load both first, so the first frame already has glass and tasks.
-  await Future.wait([LiquidDroid.ensureInitialized(), store.load()]);
+  // Load these first, so the first frame already has glass and tasks.
+  await Future.wait([
+    LiquidDroid.ensureInitialized(),
+    store.load(),
+    Wallpaper.load(),
+  ]);
   runApp(TodoApp(store: store));
 }
 

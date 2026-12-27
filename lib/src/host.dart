@@ -69,7 +69,7 @@ class _LiquidGlassHostState extends State<LiquidGlassHost> {
         fit: StackFit.expand,
         children: [
           // Painted first, so every pane above finds this frame's capture.
-          _BackdropCapture(source: _source, child: widget.backdrop),
+          BackdropCapture(source: _source, child: widget.backdrop),
           BackdropScope(source: _source, child: widget.child),
         ],
       ),
@@ -230,31 +230,58 @@ class BackdropSource {
   void dispose() => _release();
 }
 
-class _BackdropCapture extends SingleChildRenderObjectWidget {
-  const _BackdropCapture({required this.source, required Widget super.child});
+/// Keeps a picture of [child] in [source] for glass to sample.
+class BackdropCapture extends SingleChildRenderObjectWidget {
+  /// Creates a capture.
+  const BackdropCapture({
+    super.key,
+    required this.source,
+    this.enabled = true,
+    required Widget super.child,
+  });
 
+  /// Receives the pictures.
   final BackdropSource source;
+
+  /// Whether anything is looking. Nothing is recorded otherwise.
+  final bool enabled;
 
   @override
   RenderObject createRenderObject(BuildContext context) =>
-      _RenderBackdropCapture(source, source.pixelRatio);
+      RenderBackdropCapture(source, source.pixelRatio, enabled);
 
   @override
   void updateRenderObject(
     BuildContext context,
-    _RenderBackdropCapture renderObject,
-  ) => renderObject.pixelRatio = source.pixelRatio;
+    RenderBackdropCapture renderObject,
+  ) => renderObject
+    ..pixelRatio = source.pixelRatio
+    ..enabled = enabled;
 }
 
-class _RenderBackdropCapture extends RenderProxyBox {
-  _RenderBackdropCapture(this.source, this._pixelRatio);
+/// Records the picture of a [BackdropCapture].
+class RenderBackdropCapture extends RenderProxyBox {
+  /// Creates a recorder.
+  RenderBackdropCapture(this.source, this._pixelRatio, this._enabled);
 
+  /// Receives the pictures.
   final BackdropSource source;
 
   double _pixelRatio;
+
+  /// Pixels per logical pixel.
   set pixelRatio(double value) {
     if (value == _pixelRatio) return;
     _pixelRatio = value;
+    markNeedsPaint();
+  }
+
+  bool _enabled;
+
+  /// Whether to record.
+  set enabled(bool value) {
+    if (value == _enabled) return;
+    _enabled = value;
     markNeedsPaint();
   }
 
@@ -275,20 +302,36 @@ class _RenderBackdropCapture extends RenderProxyBox {
 
   @override
   OffsetLayer updateCompositedLayer({
-    required covariant _CaptureLayer? oldLayer,
-  }) => (oldLayer ?? _CaptureLayer(source))..bounds = Offset.zero & size;
+    required covariant CaptureLayer? oldLayer,
+  }) => (oldLayer ?? CaptureLayer(source))
+    ..enabled = _enabled
+    ..bounds = Offset.zero & size;
 }
 
 /// Takes a picture of its children whenever they change.
 ///
 /// The framework calls [addToScene] only if something in the subtree changed.
 /// Otherwise it reuses the engine layer, and the last picture stays valid.
-class _CaptureLayer extends OffsetLayer {
-  _CaptureLayer(this.source);
+class CaptureLayer extends OffsetLayer {
+  /// Creates a layer.
+  CaptureLayer(this.source);
 
+  /// Receives the pictures.
   final BackdropSource source;
 
+  bool _enabled = true;
+
+  /// Whether to record.
+  set enabled(bool value) {
+    if (value == _enabled) return;
+    _enabled = value;
+    if (!value) source._release();
+    markNeedsAddToScene();
+  }
+
   Rect _bounds = Rect.zero;
+
+  /// The recorded area.
   set bounds(Rect value) {
     if (value == _bounds) return;
     _bounds = value;
@@ -298,7 +341,7 @@ class _CaptureLayer extends OffsetLayer {
   @override
   void addToScene(ui.SceneBuilder builder) {
     final ratio = source.pixelRatio;
-    if (_bounds.isEmpty) {
+    if (_bounds.isEmpty || !_enabled) {
       super.addToScene(builder);
       return;
     }

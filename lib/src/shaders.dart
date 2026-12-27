@@ -19,6 +19,7 @@ abstract final class LiquidDroid {
   static Future<void> _load() async {
     try {
       glassProgram = await _program('glass');
+      dropsProgram = await _program('drops');
       lensProgram = await _program('lens');
       loupeProgram = await _program('loupe');
       _ready.value = true;
@@ -49,6 +50,9 @@ abstract final class LiquidDroid {
 
 /// Surface material. Null until loaded.
 ui.FragmentProgram? glassProgram;
+
+/// Free-moving drops. Null until loaded.
+ui.FragmentProgram? dropsProgram;
 
 /// Moving control lens. Null until loaded.
 ui.FragmentProgram? lensProgram;

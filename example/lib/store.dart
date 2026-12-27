@@ -70,24 +70,30 @@ class Task {
 @immutable
 class Look {
   const Look({
-    this.scene = Scene.dusk,
+    this.scene = Scene.plain,
+    this.clear = true,
     this.frost = 1,
     this.refraction = 1,
     this.haptics = true,
   });
 
   final Scene scene;
+
+  /// Thick clear glass for the cards, instead of frosted.
+  final bool clear;
   final double frost;
   final double refraction;
   final bool haptics;
 
   Look copyWith({
     Scene? scene,
+    bool? clear,
     double? frost,
     double? refraction,
     bool? haptics,
   }) => Look(
     scene: scene ?? this.scene,
+    clear: clear ?? this.clear,
     frost: frost ?? this.frost,
     refraction: refraction ?? this.refraction,
     haptics: haptics ?? this.haptics,
@@ -133,8 +139,9 @@ class TodoStore extends ChangeNotifier {
       _look = Look(
         scene: Scene.values.firstWhere(
           (s) => s.name == prefs.getString('scene'),
-          orElse: () => Scene.dusk,
+          orElse: () => Scene.plain,
         ),
+        clear: prefs.getBool('clear') ?? true,
         frost: prefs.getDouble('frost') ?? 1,
         refraction: prefs.getDouble('refraction') ?? 1,
         haptics: prefs.getBool('haptics') ?? true,
@@ -205,6 +212,7 @@ class TodoStore extends ChangeNotifier {
     notifyListeners();
     _prefs
       ?..setString('scene', value.scene.name)
+      ..setBool('clear', value.clear)
       ..setDouble('frost', value.frost)
       ..setDouble('refraction', value.refraction)
       ..setBool('haptics', value.haptics);

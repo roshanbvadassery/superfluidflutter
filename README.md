@@ -4,9 +4,9 @@ Liquid Glass widgets for Flutter. Real refraction, springy controls, and one
 renderer for Android, iOS, web, macOS, Windows and Linux.
 
 <p>
-  <img src="doc/today.webp" width="32%" alt="A todo list with glass cards over a sunset">
-  <img src="doc/new-task.webp" width="32%" alt="A glass sheet with a calendar">
-  <img src="doc/night.webp" width="32%" alt="A slider thumb bending its track at night">
+  <img src="doc/drops.webp" width="32%" alt="Glass drops bending the digits of a focus timer">
+  <img src="doc/night.webp" width="32%" alt="A dark todo list whose glass cards bend glowing lines">
+  <img src="doc/lagoon.webp" width="32%" alt="The same list over a photo of a beach">
 </p>
 
 This is a Flutter port of [LiquidDroid](https://github.com/NiladriHazra/LiquidDroid)
@@ -74,6 +74,7 @@ class _PlayerState extends State<Player> {
 | For | Use |
 | --- | --- |
 | Surfaces | `LiquidGlass`, `LiquidPane`, `LiquidMagnifier` |
+| Motion | `LiquidDrops`, `LiquidFlex`, `LiquidCurve` |
 | Backdrops | `LiquidGlassHost`, `LiquidWallpaperHost` |
 | Actions | `LiquidButton`, `LiquidIconButton`, `LiquidToolbar`, `LiquidPressable` |
 | Values | `LiquidSwitch`, `LiquidSlider`, `LiquidSegments`, `LiquidStepper` |
@@ -95,8 +96,12 @@ everything below it.
   makes one blurred copy per blur strength. Nothing runs at rest. Lower
   `resolution` if everything on the page is frosted.
 - **Platform views**, such as maps and web views, appear as holes in glass.
-- **Contrast.** Keep text on `regular` or `panel` glass. Use `clear` only for
-  large icons over calm images.
+- **Contrast.** Text reads best on `regular` or `panel` glass. For text on
+  `clear` or `clearLarge`, set `fill` to about 0.4.
+- **Merging.** `LiquidToolbar` actions share one body of glass. Change
+  `spacing` and they pinch apart or flow together.
+- **Touch.** Wrap your own glass in `LiquidFlex` to make it stretch toward the
+  finger and wobble back.
 - **Accessibility.** Controls have semantics, keyboard support and
   right-to-left layouts. Reduced motion and high contrast are respected.
 - **Material.** This uses `material_ui`. In an app that still imports
@@ -107,15 +112,17 @@ everything below it.
 
 LiquidDroid has more than this package: the color picker and eyedropper, the
 volume and adaptive sliders, message reactions, cascading menus, swipe
-actions, adaptive navigation, merging button groups, automatic quality
-scaling, HDR highlights and the Rune native renderer.
+actions, adaptive navigation, automatic quality scaling, HDR highlights and the Rune native renderer.
 
 LiquidDroid's published frame rates do not apply here.
 
-## Example
+## Examples
+
+`example` is a todo list. [`drops`](https://github.com/roshanbvadassery/liquidflutter/tree/main/drops)
+is a focus timer whose glass you can grab, throw, split and merge.
 
 ```sh
-cd example
+cd example # or drops
 flutter run
 ```
 

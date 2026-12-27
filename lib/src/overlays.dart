@@ -5,6 +5,7 @@ import 'package:flutter/physics.dart';
 import 'package:flutter/widgets.dart';
 
 import 'buttons.dart';
+import 'flex.dart';
 import 'glass.dart';
 import 'host.dart';
 import 'theme.dart';
@@ -367,7 +368,8 @@ Future<T?> showLiquidMenu<T>({
           delegate: _MenuLayout(anchor, media.padding, below: below),
           child: _Pop(
             animation: animation,
-            alignment: Alignment(right ? 0.8 : -0.8, below ? -1 : 1),
+            alignment: Alignment(right ? 0.86 : -0.86, below ? -1.1 : 1.1),
+            from: const Size(0.22, 0.1),
             child: _Menu(items: items),
           ),
         );
@@ -424,7 +426,6 @@ class _Menu<T> extends StatelessWidget {
     final checks = items.any((i) => i.checked);
     return LiquidGlass(
       radius: 26,
-      material: LiquidMaterial.panel,
       elevation: LiquidElevation.high,
       child: SingleChildScrollView(
         padding: const EdgeInsets.symmetric(vertical: 8),
@@ -545,7 +546,11 @@ class _Pop extends StatelessWidget {
     required this.animation,
     required this.alignment,
     required this.child,
+    this.from = const Size(0.7, 0.7),
   });
+
+  /// Starting size as a share of the final one.
+  final Size from;
 
   final Animation<double> animation;
   final Alignment alignment;
@@ -561,16 +566,29 @@ class _Pop extends StatelessWidget {
     if (LiquidTheme.of(context).reducedMotion) {
       return FadeTransition(opacity: fade, child: child);
     }
+    // The height lags behind the width, so the drop bulges as it opens.
+    final wide = CurvedAnimation(
+      parent: animation,
+      curve: const LiquidCurve(damping: 0.62),
+      reverseCurve: Curves.easeInCubic,
+    );
+    final tall = CurvedAnimation(
+      parent: animation,
+      curve: const LiquidCurve(damping: 0.55, cycles: 1.3),
+      reverseCurve: Curves.easeInCubic,
+    );
     return FadeTransition(
       opacity: fade,
-      child: ScaleTransition(
-        alignment: alignment,
-        scale: Tween(begin: 0.7, end: 1.0).animate(
-          CurvedAnimation(
-            parent: animation,
-            curve: const Cubic(0.2, 1.25, 0.35, 1),
-            reverseCurve: Curves.easeInCubic,
+      child: AnimatedBuilder(
+        animation: animation,
+        builder: (context, child) => Transform(
+          alignment: alignment,
+          transform: Matrix4.diagonal3Values(
+            from.width + (1 - from.width) * wide.value,
+            from.height + (1 - from.height) * tall.value,
+            1,
           ),
+          child: child,
         ),
         child: child,
       ),
@@ -603,7 +621,7 @@ class _FloatingRoute<T> extends PopupRoute<T> {
   String get barrierLabel => label;
 
   @override
-  Duration get transitionDuration => const Duration(milliseconds: 340);
+  Duration get transitionDuration => const Duration(milliseconds: 560);
 
   @override
   Duration get reverseTransitionDuration => const Duration(milliseconds: 170);

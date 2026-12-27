@@ -11,12 +11,14 @@ topics:
   - shader
 
 screenshots:
-  - description: Glass task cards and a dock over a sunset.
-    path: doc/today.webp
-  - description: A sheet with a calendar.
-    path: doc/new-task.webp
-  - description: A slider thumb that refracts its track.
+  - description: Glass drops that bend the digits of a focus timer
+    path: doc/drops.webp
+  - description: Glass cards that bend glowing lines at night
     path: doc/night.webp
+  - description: The same list over a photo of a beach
+    path: doc/lagoon.webp
+  - description: A glass settings sheet
+    path: doc/settings.webp
 
 environment:
   sdk: ^3.13.0
@@ -35,5 +37,6 @@ dev_dependencies:
 flutter:
   shaders:
     - shaders/glass.frag
+    - shaders/drops.frag
     - shaders/lens.frag
     - shaders/loupe.frag

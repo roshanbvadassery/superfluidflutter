@@ -60,6 +60,17 @@ void main() {
     expect(store.view(TaskFilter.all).single.flagged, isTrue);
   });
 
+  testWidgets('the checkbox announces that it is enabled', (tester) async {
+    final handle = tester.ensureSemantics();
+    store.put(Task(id: '1', title: 'Call', due: dayOf(DateTime.now())));
+    await start(tester);
+    expect(
+      tester.getSemantics(find.bySemanticsLabel('Complete Call')),
+      isSemantics(isChecked: false, isEnabled: true, hasTapAction: true),
+    );
+    handle.dispose();
+  });
+
   test('filters split on the calendar day', () {
     final now = DateTime(2024, 3, 9, 23, 30);
     Task due(DateTime? d) => Task(id: '$d', title: 't', due: d);
